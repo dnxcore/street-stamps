@@ -1,0 +1,9 @@
+target/
+node_modules/
+dist/
+deployments/local.json
+.env
+.env.*
+test_snapshots/
+playwright-report/
+test-results/
