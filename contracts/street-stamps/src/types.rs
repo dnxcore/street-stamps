@@ -1,37 +1,38 @@
 use soroban_sdk::{contracterror, contracttype, Address, BytesN, Map, String, Vec};
 
+/// Numbered from 901 so that they never look like an error from the token contract.
 #[contracterror]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, PartialOrd, Ord)]
 #[repr(u32)]
 pub enum Error {
     /// The street number doesn't exist.
-    NoSuchStreet = 1,
+    NoSuchStreet = 901,
     /// The shop isn't a current member of this street.
-    NotAMember = 2,
+    NotAMember = 902,
     /// The shop is already a member.
-    AlreadyAMember = 3,
+    AlreadyAMember = 903,
     /// The shop hasn't been vouched for by more than half of the members.
-    NotEnoughVouches = 4,
+    NotEnoughVouches = 904,
     /// The street has reached its limit of shops.
-    StreetFull = 5,
+    StreetFull = 905,
     /// Stamp value, stamps per reward or days are outside the allowed range.
-    BadTerms = 6,
+    BadTerms = 906,
     /// A name is empty or too long.
-    BadName = 7,
+    BadName = 907,
     /// The amount must be above zero.
-    BadAmount = 8,
+    BadAmount = 908,
     /// The number of stamps is zero or above the limit for one go.
-    BadCount = 9,
+    BadCount = 909,
     /// The shop's free deposit doesn't cover this.
-    DepositTooLow = 10,
+    DepositTooLow = 910,
     /// The card can't hold that many stamps.
-    CardFull = 11,
+    CardFull = 911,
     /// The card doesn't have enough unexpired stamps.
-    NotEnoughStamps = 12,
+    NotEnoughStamps = 912,
     /// The customer's ticket has passed its deadline.
-    TicketExpired = 13,
+    TicketExpired = 913,
     /// This member has already voted on this shop.
-    AlreadyVoted = 14,
+    AlreadyVoted = 914,
 }
 
 /// Fixed when a street opens. The same for every shop on it.

@@ -1,0 +1,32 @@
+{
+  "name": "street-stamps",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "web"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "demo": "tsx scripts/demo.ts",
+    "deploy:local": "tsx scripts/deploy.ts local",
+    "deploy:testnet": "tsx scripts/deploy.ts testnet",
+    "prove:local": "tsx scripts/prove.ts local",
+    "prove:testnet": "tsx scripts/prove.ts testnet",
+    "build": "npm run build -w web",
+    "typecheck": "tsc -p tsconfig.json && npm run typecheck -w web",
+    "test": "npm run test -w web",
+    "test:chain": "npm run test:chain -w web",
+    "test:browser": "npm run test:browser -w web"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2"
+  },
+  "overrides": {
+    "axios": "^1.20.1"
+  }
+}
