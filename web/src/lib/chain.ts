@@ -3,6 +3,7 @@ import {
   Account,
   Contract,
   Keypair,
+  type Transaction,
   TransactionBuilder,
   rpc,
   scValToNative,
@@ -42,7 +43,7 @@ export class Chain {
   async read<T>(contract: string, method: string, args: xdr.ScVal[]): Promise<T> {
     const nobody = new Account(Keypair.random().publicKey(), "0");
     const tx = this.build(nobody, new Contract(contract).call(method, ...args));
-    const result = await this.server.simulateTransaction(tx);
+    const result = await this.simulate(tx);
     if (rpc.Api.isSimulationError(result)) throw explain(result.error);
     if (!result.result) throw new StampsError("The network sent no answer.");
     return scValToNative(result.result.retval) as T;
@@ -70,7 +71,7 @@ export class Chain {
   private async trySubmit<T>(signer: Keypair, operation: xdr.Operation): Promise<Sent<T> | null> {
     const account = await this.server.getAccount(signer.publicKey());
     const draft = this.build(account, operation);
-    const simulated = await this.server.simulateTransaction(draft);
+    const simulated = await this.simulate(draft);
     if (rpc.Api.isSimulationError(simulated)) throw explain(simulated.error);
 
     const tx = rpc.assembleTransaction(draft, simulated).build();
@@ -86,6 +87,20 @@ export class Chain {
     if (done.status === rpc.Api.GetTransactionStatus.FAILED) return null;
     const value = done.returnValue ? (scValToNative(done.returnValue) as T) : (undefined as T);
     return { hash: sent.hash, value };
+  }
+
+  /** A busy server answers "retry later", so wait a little and ask again. */
+  private async simulate(tx: Transaction) {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        return await this.server.simulateTransaction(tx);
+      } catch (problem) {
+        const busy = /retry later/i.test((problem as { message?: string } | null)?.message ?? "");
+        if (!busy) throw problem;
+        if (attempt === 5) throw new StampsError("The network is busy. Nothing was changed. Try again.");
+        await new Promise((done) => setTimeout(done, 500 * attempt));
+      }
+    }
   }
 
   private build(source: Account, operation: xdr.Operation) {
