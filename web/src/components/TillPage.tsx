@@ -94,7 +94,10 @@ function Earnings({ shop, wallet }: { shop: Shop; wallet: bigint }) {
         <div><dt>Paid to other shops</dt><dd className="num">{formatMoney(shop.paid)}</dd></div>
         <div><dt>In your wallet</dt><dd className="num">{formatMoney(wallet)}</dd></div>
       </dl>
-      <p className="muted">{shop.given} stamps given, {shop.liveStamps} still live, {shop.served} rewards served.</p>
+      <p className="muted">
+        {shop.given} {shop.given === 1 ? "stamp" : "stamps"} given, {shop.liveStamps} still live, {shop.served}{" "}
+        {shop.served === 1 ? "reward" : "rewards"} served.
+      </p>
     </div>
   );
 }

@@ -41,6 +41,7 @@ input { font: inherit; width: 100%; padding: 0.5rem 0.6rem; border: 1px solid #a
 
 .panel, .phone, .till, .slip { background: var(--sheet); border: 1px solid var(--line); border-radius: 0.75rem; padding: 1rem 1.1rem; }
 .panel { margin-top: 1rem; }
+.code-input { margin-bottom: 0.75rem; }
 .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; align-items: start; }
 .how { display: grid; gap: 0.5rem; padding-left: 1.2rem; }
 
