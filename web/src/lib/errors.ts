@@ -9,7 +9,7 @@ const CONTRACT_ERRORS: Record<number, string> = {
   907: "Names need 1 to 40 characters.",
   908: "Enter an amount above zero.",
   909: "Give between 1 and 10 stamps at a time.",
-  910: "The free part of the deposit doesn't cover this. Add to the deposit first.",
+  910: "The free part of the deposit doesn't cover this. Money behind live stamps is locked.",
   911: "A card holds at most 30 stamps. Claim a reward first.",
   912: "The card doesn't have enough stamps yet.",
   913: "This claim code has run out of time. Ask the customer for a new one.",
