@@ -5,9 +5,11 @@ One stamp card for a whole street of small shops. The shops that gave the stamps
 
 ## Demo
 
-TBD-post-build:demo-video
+https://github.com/user-attachments/assets/82c3cd35-cccf-404c-a271-89a888204ffa
 
-TBD-post-build:live-link
+Narrated by a synthetic voice; the waiting between testnet steps is cut out.
+
+**Live:** https://dnxcore.github.io/street-stamps/ (Stellar testnet, no wallet needed to try it)
 
 ## What it does
 
