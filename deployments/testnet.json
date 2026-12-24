@@ -1,0 +1,26 @@
+{
+  "network": "testnet",
+  "label": "Stellar testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "friendbotUrl": "https://friendbot.stellar.org",
+  "passphrase": "Test SDF Network ; September 2015",
+  "explorer": "https://stellar.expert/explorer/testnet",
+  "streetStamps": "CCXEEKNWZ4JZ3AHBOVRWV4V7DF2GDE6NZCFHAVNOLZSZP7KHDF3HDPML",
+  "testDollar": "CAW5PA7NKQON7CONKFJEQG2M35KGOHZMVX4G5VHFCQ6S44E5ISBJOAF7",
+  "deployedAt": "2026-12-24T08:28:40.193Z",
+  "deployer": "GAYVRISBVNOZN2OSSPSBQXUG7BYFEOSSGJYIVB7CULKICWSQVASJYYY2",
+  "details": {
+    "streetStamps": {
+      "address": "CCXEEKNWZ4JZ3AHBOVRWV4V7DF2GDE6NZCFHAVNOLZSZP7KHDF3HDPML",
+      "wasmHash": "2d4e90b78c5377c001f5f95423e7447aa7020f74760a19657b10256809d84121",
+      "uploadTx": "8357a5f425cd6c5b440ca11ad63d45c4b03303934c7a86bbcab473c5657a1472",
+      "createTx": "5d85e02cd361b06a065e1bf95940edca0acc0f2f4b052957fc7f89c13394ec11"
+    },
+    "testDollar": {
+      "address": "CAW5PA7NKQON7CONKFJEQG2M35KGOHZMVX4G5VHFCQ6S44E5ISBJOAF7",
+      "wasmHash": "6c8a3a8b73083afab3ebd178ba91125471982f78e853b212a7a499bc82520ea3",
+      "uploadTx": "622837e4939b83ef6a3db3ac78a12793d317da9dd332aed038660efcd9a68fbe",
+      "createTx": "9dc7995c9d7d65b9268d66ccc485cdb6af680bc1e13bb7c73c20b504ebdbd301"
+    }
+  }
+}

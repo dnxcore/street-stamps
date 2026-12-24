@@ -1,0 +1,21 @@
+{
+  "network": "testnet",
+  "streetStamps": "CCXEEKNWZ4JZ3AHBOVRWV4V7DF2GDE6NZCFHAVNOLZSZP7KHDF3HDPML",
+  "testDollar": "CAW5PA7NKQON7CONKFJEQG2M35KGOHZMVX4G5VHFCQ6S44E5ISBJOAF7",
+  "street": 1,
+  "claimTransaction": "4156d086f6287dc68e7827cc6535aa5bc1c42d61083e9782f92fa6de1d74aa40",
+  "explorer": "https://stellar.expert/explorer/testnet/tx/4156d086f6287dc68e7827cc6535aa5bc1c42d61083e9782f92fa6de1d74aa40",
+  "receipt": [
+    {
+      "shop": "Alder Coffee",
+      "stamps": 3,
+      "pays": "$0.60"
+    },
+    {
+      "shop": "Cedar Cafe",
+      "stamps": 2,
+      "pays": "$0.40"
+    }
+  ],
+  "checkedAt": "2026-12-24T08:29:41.255Z"
+}
