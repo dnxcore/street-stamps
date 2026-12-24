@@ -10,6 +10,7 @@
     "node": ">=22.12"
   },
   "scripts": {
+    "start": "npm run dev -w web",
     "demo": "tsx scripts/demo.ts",
     "deploy:local": "tsx scripts/deploy.ts local",
     "deploy:testnet": "tsx scripts/deploy.ts testnet",

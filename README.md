@@ -34,14 +34,14 @@ Shared loyalty schemes normally need a company in the middle that holds the mone
 
 ## Quickstart
 
-With [Docker](https://docs.docker.com/get-docker/) running and [Node](https://nodejs.org) 22.12 or later:
+You need [Node](https://nodejs.org) 22.12 or later. No wallet, account or Docker: the page runs against the contracts on Stellar testnet and makes its own test accounts.
 
 ```bash
 npm ci
-npm run demo
+npm start
 ```
 
-Open http://localhost:5173, choose **Try the demo street**, then **Claim a coffee** at Birch & Bean.
+Open http://localhost:5173, choose **Try the demo street**, then **Set up the demo street** (about a minute), then **Claim a coffee** at Birch & Bean.
 
 ## Built at Stellar Hacks: Full Orbit
 
@@ -86,11 +86,20 @@ The contract has no owner, no admin and no upgrade function.
 
 ## Contract addresses
 
-TBD-post-build:testnet-addresses
+On Stellar testnet, deployed on 24 December 2026.
 
-## How to run
+| Contract | Address |
+|---|---|
+| Street Stamps | [`CCXEEKNWZ4JZ3AHBOVRWV4V7DF2GDE6NZCFHAVNOLZSZP7KHDF3HDPML`](https://stellar.expert/explorer/testnet/contract/CCXEEKNWZ4JZ3AHBOVRWV4V7DF2GDE6NZCFHAVNOLZSZP7KHDF3HDPML) |
+| Test dollar (mock) | [`CAW5PA7NKQON7CONKFJEQG2M35KGOHZMVX4G5VHFCQ6S44E5ISBJOAF7`](https://stellar.expert/explorer/testnet/contract/CAW5PA7NKQON7CONKFJEQG2M35KGOHZMVX4G5VHFCQ6S44E5ISBJOAF7) |
 
-1. Install Node 22.12 or later and start Docker.
+One claim to look up: [`4156d086f6`](https://stellar.expert/explorer/testnet/tx/4156d086f6287dc68e7827cc6535aa5bc1c42d61083e9782f92fa6de1d74aa40). In that single transaction Alder pays $0.60, Cedar pays $0.40 and Birch receives $1.00 (street 1, recorded in [`docs/evidence/testnet.json`](docs/evidence/testnet.json)).
+
+The deployed code is what is in [`artifacts/`](artifacts): its SHA-256 is `2d4e90b78c5377c001f5f95423e7447aa7020f74760a19657b10256809d84121`.
+
+## Run it all on your own machine
+
+1. Install Node 22.12 or later and start [Docker](https://docs.docker.com/get-docker/).
 2. `npm ci`
 3. `npm run demo`
 
